@@ -1,0 +1,18 @@
+[wokwi]
+version = 1
+firmware = 'build/flasher_args.json'
+elf = 'build/my_car.elf'
+
+# Порт для пошаговой отладки (GDB)
+gdbServerPort = 3333
+
+# Порт для виртуального UART (если нужно подключать внешние терминалы к логам)
+rfc2217ServerPort = 4000
+
+# Сохранение сигналов со всех пинов для анализа в PulseView (логический анализатор)
+vcdFile = 'build/wokwi.vcd'
+
+# Проброс порта 80 (HTTP) или 3232 (OTA) с виртуального ESP32 на твой ПК
+[[net.forward]]
+from = "localhost:8080"
+to = "target:80"

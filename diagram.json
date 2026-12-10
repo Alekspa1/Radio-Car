@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "author": "Alekspa1",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_pwm",
+      "top": -40,
+      "left": 180,
+      "attrs": { "color": "green", "label": "PWM (GPIO 18)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 40,
+      "left": 175,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_blink",
+      "top": -40,
+      "left": 240,
+      "attrs": { "color": "red", "label": "GPIO 19" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 40,
+      "left": 235,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_int",
+      "top": 120,
+      "left": 180,
+      "attrs": { "color": "blue", "label": "BTN (GPIO 4)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_bat",
+      "top": 110,
+      "left": -130,
+      "attrs": { "label": "BAT ADC (GPIO 34)" }
+    }
+  ],
+  "connections": [
+    [ "esp:18", "r1:1", "green", [ "h30" ] ],
+    [ "r1:2", "led_pwm:A", "green", [ "v0" ] ],
+    [ "led_pwm:C", "esp:GND.2", "black", [ "v80", "h-60" ] ],
+
+    [ "esp:19", "r2:1", "red", [ "h90" ] ],
+    [ "r2:2", "led_blink:A", "red", [ "v0" ] ],
+    [ "led_blink:C", "esp:GND.2", "black", [ "v80", "h-120" ] ],
+
+    [ "esp:4", "btn_int:1.l", "blue", [ "h40" ] ],
+    [ "btn_int:2.l", "esp:GND.2", "black", [ "h-20", "v-30" ] ],
+
+    [ "pot_bat:GND", "esp:GND.1", "black", [ "v20", "h80" ] ],
+    [ "pot_bat:VCC", "esp:3V3", "red", [ "v-130", "h80" ] ],
+    [ "pot_bat:SIG", "esp:34", "orange", [ "v-70", "h70" ] ]
+  ],
+  "dependencies": {}
+}
