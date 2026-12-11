@@ -9,8 +9,10 @@
 #include "hal/gpio_types.h"
 #include "hal/ledc_types.h"
 #include "motors.h"
+#include "esp_timer.h"
 
 static const char *TAG = "CAR_TEST";
+static esp_timer_handle_t failsafe_timer;
 
 typedef struct { // typedef это чтобы не писать struct при вызове этой структуры, а просто писать motor_side_t
     gpio_num_t in1; // это вперед
@@ -29,6 +31,12 @@ motor_side_t sides[2] = {
 
 
 void motors_init(void){
+
+    const esp_timer_create_args_t timer_args = {
+    .callback = &stop_motors,
+    .name = "failsafe_timer"
+};
+ESP_ERROR_CHECK(esp_timer_create(&timer_args, &failsafe_timer));
 
     ledc_timer_config_t ledc_timer = {
         .speed_mode = LEDC_LOW_SPEED_MODE,
@@ -62,7 +70,19 @@ void motors_init(void){
 
 }
 
-void set_side_speed(int side, int speed){
+ void start_motors(int left_motor, int right_motor){
+      set_side_speed(0, left_motor);
+      set_side_speed(1, right_motor); 
+  esp_timer_stop(failsafe_timer);
+  esp_timer_start_once(failsafe_timer, 500000);
+};
+
+ void stop_motors(void *arg){
+      set_side_speed(0, 0);
+      set_side_speed(1, 0); 
+};
+
+static void set_side_speed(int side, int speed){
     if(speed > 127) speed = 127;
     if(speed < -127) speed = -127;
 
