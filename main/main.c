@@ -23,12 +23,14 @@ static void flash(void){
 
 
 void app_main(void){
+
 flash();
 
-   if(connect_wifi()){
-   start_ota_update(); 
-   //diod();
-   }
+    if(connect_wifi()){
+    start_ota_update();
+  
+    }
+    disconect_wifi(); 
     motors_init();
    bluetooth();
    

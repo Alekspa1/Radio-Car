@@ -1,4 +1,5 @@
 #pragma once
 
 void motors_init(void);
-void set_side_speed(int side, int speed);
+void start_motors(int left_motor, int right_motor);
+void stop_motors(void);

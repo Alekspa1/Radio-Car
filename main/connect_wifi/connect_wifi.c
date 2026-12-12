@@ -98,3 +98,7 @@ bool connect_wifi(void) {
     return false;
   }
 }
+
+void disconect_wifi(void){
+  esp_wifi_disconnect();
+}

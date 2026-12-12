@@ -25,7 +25,6 @@ static int ble_write_cb(uint16_t conn_handle, uint16_t attr_handle,
     if (len >= 2) {
       int8_t speed_data[2] = {0};
       ble_hs_mbuf_to_flat(ctxt->om, speed_data, sizeof(speed_data), NULL);
-      ESP_LOGI(TAG, "Received len=%d: left=%d, right=%d", len, speed_data[0], speed_data[1]);
       start_motors(speed_data[0],speed_data[1]);
         }
     
@@ -37,7 +36,7 @@ static int ble_gap_event(struct ble_gap_event *event, void *arg) {
   if (event->type == BLE_GAP_EVENT_DISCONNECT) {
     ESP_LOGI(TAG, "Phone disconnected, restarting advertising");
     // Останавливаем моторы при потере связи для безопасности!
-stop_motors();
+    stop_motors();
     ble_app_advertise();
   }
   return 0;

@@ -35,20 +35,17 @@ gpio_num_t diod_pin = GPIO_NUM_13;
         ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_2, 150);
         ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_2);
 
-      //  while (1) {
+        bool flag = false;
+        for(int i = 0; i < 30; i++){
+        if(flag){
+         ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_2, 250);
+         ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_2);   
+        } else {
+         ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_2, 0);
+         ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_2);  
+        }
+        flag = !flag;  
+        vTaskDelay(pdMS_TO_TICKS(1000)); 
+        }
 
-       
-    //    for(int i = 0; i < 255; i++){
-    //     ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_2, i);
-    //     ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_2);
-    //     vTaskDelay(pdMS_TO_TICKS(10));
-    //    }
-    //     for(int i = 255; i > 0; i--){
-    //     ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_2, i);
-    //     ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_2);
-    //     vTaskDelay(pdMS_TO_TICKS(10));
-    //    }
-
-
-    //    }
 }
