@@ -37,9 +37,13 @@ motor_side_t sides[2] = {
 
 }; // это я создал массив и заполнил его, пинами к которыми я подключил
    // esp32(номерами пинов)
+
 void start_timer(void) {
-  esp_timer_stop(failsafe_timer);
-  esp_timer_start_once(failsafe_timer, 500000);
+    if (esp_timer_is_active(failsafe_timer)) {
+        ESP_ERROR_CHECK(esp_timer_restart(failsafe_timer, 500000));
+    } else {
+        ESP_ERROR_CHECK(esp_timer_start_once(failsafe_timer, 500000));
+    }
 }
 
 static void set_side_speed(int side, int speed) {
