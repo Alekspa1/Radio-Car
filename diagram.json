@@ -12,24 +12,113 @@
     },
     {
       "type": "wokwi-led",
-      "id": "led_pwm",
-      "top": -40,
-      "left": 180,
-      "attrs": { "color": "yellow", "label": "PWM (GPIO 13)" }
+      "id": "led_l_fwd",
+      "top": -110,
+      "left": -150,
+      "attrs": { "color": "green", "label": "L Вперед (25)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_l_rev",
+      "top": -50,
+      "left": -150,
+      "attrs": { "color": "red", "label": "L Назад (33)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_l_pwm",
+      "top": 10,
+      "left": -150,
+      "attrs": { "color": "yellow", "label": "L ШИМ (32)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_r_fwd",
+      "top": 90,
+      "left": -150,
+      "attrs": { "color": "green", "label": "R Вперед (27)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_r_rev",
+      "top": 150,
+      "left": -150,
+      "attrs": { "color": "red", "label": "R Назад (26)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_r_pwm",
+      "top": 210,
+      "left": -150,
+      "attrs": { "color": "yellow", "label": "R ШИМ (14)" }
     },
     {
       "type": "wokwi-resistor",
       "id": "r1",
+      "top": -80,
+      "left": -90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -20,
+      "left": -90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
       "top": 40,
-      "left": 175,
-      "rotate": 90,
+      "left": -90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 120,
+      "left": -90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r5",
+      "top": 180,
+      "left": -90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r6",
+      "top": 240,
+      "left": -90,
       "attrs": { "value": "220" }
     }
   ],
   "connections": [
-    [ "esp:13", "r1:1", "green", [ "h30" ] ],
-    [ "r1:2", "led_pwm:A", "green", [ "v0" ] ],
-    [ "led_pwm:C", "esp:GND.2", "black", [ "v80", "h-60" ] ]
+    [ "esp:25", "r1:2", "green", [ "h-20" ] ],
+    [ "r1:1", "led_l_fwd:A", "green", [ "h0" ] ],
+    [ "led_l_fwd:C", "esp:GND.1", "black", [ "v320", "h130" ] ],
+
+    [ "esp:33", "r2:2", "red", [ "h-25" ] ],
+    [ "r2:1", "led_l_rev:A", "red", [ "h0" ] ],
+    [ "led_l_rev:C", "esp:GND.1", "black", [ "v260", "h130" ] ],
+
+    [ "esp:32", "r3:2", "gold", [ "h-30" ] ],
+    [ "r3:1", "led_l_pwm:A", "gold", [ "h0" ] ],
+    [ "led_l_pwm:C", "esp:GND.1", "black", [ "v200", "h130" ] ],
+
+    [ "esp:27", "r4:2", "green", [ "h-35" ] ],
+    [ "r4:1", "led_r_fwd:A", "green", [ "h0" ] ],
+    [ "led_r_fwd:C", "esp:GND.1", "black", [ "v120", "h130" ] ],
+
+    [ "esp:26", "r5:2", "red", [ "h-40" ] ],
+    [ "r5:1", "led_r_rev:A", "red", [ "h0" ] ],
+    [ "led_r_rev:C", "esp:GND.1", "black", [ "v60", "h130" ] ],
+
+    [ "esp:14", "r6:2", "gold", [ "h-45" ] ],
+    [ "r6:1", "led_r_pwm:A", "gold", [ "h0" ] ],
+    [ "led_r_pwm:C", "esp:GND.1", "black", [ "v0", "h130" ] ]
   ],
   "dependencies": {}
 }

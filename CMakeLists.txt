@@ -3,5 +3,5 @@
 cmake_minimum_required(VERSION 3.22)
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-set(PROJECT_VER "1.0.6")
+set(PROJECT_VER "1.0.15")
 project(my_car)

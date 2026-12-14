@@ -32,6 +32,7 @@ static int ble_write_cb(uint16_t conn_handle, uint16_t attr_handle,
   return 0;
 }
 static void ble_app_advertise(void);
+
 static int ble_gap_event(struct ble_gap_event *event, void *arg) {
   if (event->type == BLE_GAP_EVENT_DISCONNECT) {
     ESP_LOGI(TAG, "Phone disconnected, restarting advertising");
