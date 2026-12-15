@@ -1,4 +1,5 @@
 #include "motors.h"
+#include "sensors/obtacle_sensor.h"
 #include "driver/gpio.h"
 #include "driver/ledc.h"
 #include "esp_err.h"
@@ -81,10 +82,20 @@ static void apply_stop(motor_side_t *sides, bool *connected) {
 void start_motors(int left_motor_speed, int right_motor_speed) {
     if (motor_queue == NULL) return; // если очередь не создана то на выход
 
+    int left_speed;
+    int righth_speed;
+    if(is_obstacle && left_motor_speed > 0 && right_motor_speed > 0){
+    left_speed = 0;
+    righth_speed = 0;    
+    } else {
+    left_speed = left_motor_speed;
+    righth_speed = right_motor_speed;   
+    }
+
     motor_msg_t msg = {
         .type = MOTOR_CMD_SET_SPEED,
-        .left_speed = left_motor_speed,
-        .right_speed = right_motor_speed
+        .left_speed = left_speed,
+        .right_speed = righth_speed
     }; // это я заполняю сообщение, обычный набор скорости, и скорость левого и правого борта
     xQueueSend(motor_queue, &msg, 0); // отправляю сообщение в очередб
 }
