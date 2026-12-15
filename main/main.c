@@ -3,6 +3,7 @@
 
 #include "diod/diod.h"
 #include "motors/motors.h"
+#include "sensors/obstacle_sensor.h"
 #include "connect_wifi/connect_wifi.h"
 #include "connect_bluetooth/connect_bluetooth.h"
 #include "ota/ota.h"
@@ -35,8 +36,11 @@ flash();
     }
 
     motors_init();
+    obstacle_sensor_init();
+    bluetooth();
+ 
     test_motors_routine();
-   bluetooth();
+   
   
    
 }
