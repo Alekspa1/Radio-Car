@@ -1,5 +1,8 @@
 # ESP32 RC Car Firmware (ESP-IDF & FreeRTOS)
 
+![Build](https://github.com/Alekspa1/Radio-Car/actions/workflows/build.yml/badge.svg)
+# ESP32 RC Car Firmware (ESP-IDF & FreeRTOS)
+
 Прошивка для радиоуправляемой машинки с танковым управлением (дифференциальный
 привод) на базе микроконтроллера **ESP32**. Проект разработан на **C** с
 использованием официального фреймворка **ESP-IDF** и ОСРВ **FreeRTOS**.
