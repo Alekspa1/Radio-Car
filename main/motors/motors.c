@@ -1,5 +1,5 @@
 #include "motors.h"
-#include "sensors/obtacle_sensor.h"
+#include "sensors/obstacle_sensor.h"
 #include "driver/gpio.h"
 #include "driver/ledc.h"
 #include "esp_err.h"
