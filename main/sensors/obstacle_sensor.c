@@ -2,7 +2,8 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "driver/gpio.h"
-#include "motors.h" // Подключаем моторы для вызова stop_motors()
+#include "motors.h" 
+#include <stdbool.h>
 
 #define SENSOR_PIN GPIO_NUM_4
 
