@@ -8,7 +8,7 @@
 #include "esp_log.h"
 #include "ota.h"
 #include "connect_wifi/connect_wifi.h"
-
+#include "diod/diod.h"
 
 
 

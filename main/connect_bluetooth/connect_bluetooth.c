@@ -8,7 +8,7 @@
 #include "services/gap/ble_svc_gap.h"
 #include "services/gatt/ble_svc_gatt.h"
 #include <string.h>
-#include "diod/diod.h"
+
 
 
 static const char *TAG = "ble_car";
@@ -104,5 +104,5 @@ void bluetooth(void) {
   ble_svc_gap_device_name_set("MY_CAR");
 
   nimble_port_freertos_init(ble_host_task);
-  diod();
+
 }

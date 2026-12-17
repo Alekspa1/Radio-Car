@@ -170,7 +170,7 @@ static void smooth_speed_task(void *pvParameters) {
 
 void test_motors_routine(void) {
     // 1. Плавно разгоняемся вперед 2 секунды (шлем команду каждые 100 мс, чтобы не сработал Fail-Safe)
-    for (int i = 0; i < 20; i++) {
+    for (int i = 0; i < 50; i++) {
         start_motors(100, 100);
         vTaskDelay(pdMS_TO_TICKS(100));
     }
@@ -180,8 +180,18 @@ void test_motors_routine(void) {
     vTaskDelay(pdMS_TO_TICKS(1000));
 
     // 3. Разворот на месте (левый борт вперед, правый назад) 1.5 секунды
-    for (int i = 0; i < 150; i++) {
+    for (int i = 0; i < 50; i++) {
         start_motors(127, -127);
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+
+        for (int i = 0; i < 50; i++) {
+        start_motors(-127, 127);
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+
+        for (int i = 0; i < 20; i++) {
+        start_motors(-100, -100);
         vTaskDelay(pdMS_TO_TICKS(100));
     }
 
